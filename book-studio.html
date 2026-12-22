@@ -18,6 +18,9 @@
 <label>عنوان کتاب<input id="bookTitle" type="text" placeholder="عنوان کتاب"></label>
 <label>نویسنده<input id="bookAuthor" type="text" placeholder="نام نویسنده"></label>
 <label>اندازه صفحه<select id="pageSize"><option value="A5">A5 · کتاب</option><option value="A4">A4 · گزارش</option><option value="Letter">Letter</option></select></label>
+<label>حاشیه صفحه<select id="pageMargin"><option value="normal">استاندارد · ۱۸ میلی‌متر</option><option value="narrow">کم · ۱۲ میلی‌متر</option><option value="wide">زیاد · ۲۵ میلی‌متر</option></select></label>
+<label>اندازه قلم <select id="fontSize"><option value="11">۱۱ پوینت</option><option value="12" selected>۱۲ پوینت</option><option value="13">۱۳ پوینت</option><option value="14">۱۴ پوینت</option><option value="15">۱۵ پوینت</option></select></label>
+<label>فاصله خطوط <select id="lineHeight"><option value="1.6">فشرده · ۱٫۶</option><option value="1.8" selected>استاندارد · ۱٫۸</option><option value="2">باز · ۲</option><option value="2.2">خیلی باز · ۲٫۲</option></select></label>
 <label>فونت متن<select id="bookFont"><option value="Tahoma, Arial, sans-serif">Tahoma / پیش‌فرض</option><option value="Arial, sans-serif">Arial</option><option value="Georgia, serif">Georgia</option><option value="Vazirmatn, Tahoma, sans-serif">Vazirmatn</option></select></label>
 <label>سربرگ صفحات<input id="runningHeader" type="text" placeholder="عنوان کوتاه سربرگ"></label>
 <label>پاصفحه صفحات<input id="runningFooter" type="text" placeholder="متن پاصفحه"></label>
@@ -29,11 +32,11 @@
 <div class="toolbar" role="toolbar" aria-label="ابزارهای ویرایش متن">
 <button data-command="bold" title="ضخیم"><b>B</b></button><button data-command="italic" title="ایتالیک"><i>I</i></button><button data-command="underline" title="زیرخط"><u>U</u></button><span class="tool-separator"></span>
 <button data-command="formatBlock" data-value="h2">عنوان بخش</button><button data-command="formatBlock" data-value="h3">عنوان فرعی</button><button data-command="formatBlock" data-value="p">متن</button><button data-command="formatBlock" data-value="blockquote">❞ نقل‌قول</button><span class="tool-separator"></span>
-<button data-command="insertUnorderedList">• فهرست</button><button data-command="insertOrderedList">۱. فهرست</button><button id="linkBtn">پیوند</button><button id="tableBtn">جدول</button><button id="imageBtn">تصویر</button><input id="imageInput" type="file" accept="image/*" hidden><span class="tool-separator"></span>
+<button data-command="insertUnorderedList">• فهرست</button><button data-command="insertOrderedList">۱. فهرست</button><button id="linkBtn">پیوند</button><button id="tableBtn">جدول</button><button id="imageBtn">تصویر</button><button id="pageBreakBtn" title="شروع صفحه جدید در خروجی">شکست صفحه</button><input id="imageInput" type="file" accept="image/*" hidden><span class="tool-separator"></span>
 <button data-command="justifyRight">≡ راست</button><button data-command="justifyCenter">≡ وسط</button><button data-command="justifyLeft">≡ چپ</button><button data-command="removeFormat">پاک‌کردن قالب</button><button data-command="undo">↶</button><button data-command="redo">↷</button>
 </div>
 <div class="writing-canvas"><article class="paper" id="paper"><div class="paper-running-title" id="paperBookTitle"></div><div id="chapterEditor" class="chapter-editor" contenteditable="true" spellcheck="true" aria-label="متن فصل"><h1>فصل اول</h1><p>نوشتن کتاب خود را از اینجا آغاز کنید...</p></div><div class="paper-footer"><span id="paperAuthor"></span><span id="paperFooterText">Book-as-txt</span></div></article></div>
-<footer class="editor-footer"><span id="wordCount">۰ واژه</span><span>برای درج جدول یا تصویر، از نوار ابزار استفاده کنید.</span></footer>
+<footer class="editor-footer"><span id="wordCount">۰ واژه</span><span id="layoutStatus">پیش‌نمایش صفحه · تنظیمات صفحه در خروجی چاپ اعمال می‌شوند.</span></footer>
 </section></main>
 <dialog id="newBookDialog"><form method="dialog" class="dialog-card"><h2>ایجاد کتاب جدید</h2><p>با ایجاد کتاب جدید، پروژه فعال جایگزین می‌شود. در صورت نیاز ابتدا از پروژه فعلی خروجی JSON بگیرید.</p><label>عنوان کتاب<input id="newBookTitle" placeholder="عنوان کتاب جدید"></label><div class="dialog-actions"><button class="btn btn-outline" value="cancel">انصراف</button><button class="btn btn-primary" id="confirmNewBook" value="default">ایجاد کتاب</button></div></form></dialog>
 <script src="book-studio.js"></script></body></html>
