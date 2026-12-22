@@ -71,6 +71,19 @@ for (let ci = 0; ci < catArr.length; ci++) {
         copyCategory(cat);
     });
 
+    let studioBtn = document.createElement("button");
+    studioBtn.textContent = "📖";
+    studioBtn.title = "ساخت فصل‌های کتاب از فایل‌های TXT این دسته";
+    studioBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        const hasTxt = catFiles.some(file => /\.txt$/i.test(file.name || ""));
+        if (!hasTxt) {
+            toast("⚠️ این دسته فایل TXT ندارد", "warning");
+            return;
+        }
+        window.location.href = "./book-studio.html?category=" + encodeURIComponent(cat);
+    });
+
     let dBtn = document.createElement("button");
     dBtn.className = "danger";
     dBtn.textContent = "🗑️";
@@ -83,6 +96,7 @@ for (let ci = 0; ci < catArr.length; ci++) {
 
     actions.appendChild(pBtn);
     actions.appendChild(cBtn);
+    actions.appendChild(studioBtn);
     actions.appendChild(dBtn);
 
     header.appendChild(arrow);
