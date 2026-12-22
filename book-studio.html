@@ -11,7 +11,7 @@
 <button class="btn btn-quiet" id="newBookBtn">کتاب جدید</button>
 <button class="btn btn-outline" id="exportJsonBtn">ذخیره پروژه JSON</button>
 <label class="btn btn-outline file-label" for="importJsonInput">بازیابی JSON</label><input id="importJsonInput" type="file" accept=".json,application/json" hidden>
-<button class="btn btn-outline" id="exportHtmlBtn">خروجی HTML</button><button class="btn btn-primary" id="exportPdfBtn">چاپ / ذخیره PDF</button></div></header>
+<button class="btn btn-outline" id="paginationPreviewBtn">پیش‌نمایش چندصفحه‌ای</button><button class="btn btn-outline" id="exportHtmlBtn">خروجی HTML</button><button class="btn btn-primary" id="exportPdfBtn">چاپ / ذخیره PDF</button></div></header>
 <main class="workspace">
 <aside class="sidebar">
 <section class="panel"><div class="panel-heading"><h2>مشخصات کتاب</h2><span class="eyebrow">PROJECT</span></div>
@@ -39,4 +39,4 @@
 <footer class="editor-footer"><span id="wordCount">۰ واژه</span><span id="layoutStatus">پیش‌نمایش صفحه · تنظیمات صفحه در خروجی چاپ اعمال می‌شوند.</span></footer>
 </section></main>
 <dialog id="newBookDialog"><form method="dialog" class="dialog-card"><h2>ایجاد کتاب جدید</h2><p>با ایجاد کتاب جدید، پروژه فعال جایگزین می‌شود. در صورت نیاز ابتدا از پروژه فعلی خروجی JSON بگیرید.</p><label>عنوان کتاب<input id="newBookTitle" placeholder="عنوان کتاب جدید"></label><div class="dialog-actions"><button class="btn btn-outline" value="cancel">انصراف</button><button class="btn btn-primary" id="confirmNewBook" value="default">ایجاد کتاب</button></div></form></dialog>
-<script src="book-studio.js"></script></body></html>
+<dialog id="paginationDialog" class="pagination-dialog"><div class="pagination-toolbar"><div><strong>پیش‌نمایش صفحه‌آرایی</strong><span id="paginationSummary">در حال آماده‌سازی...</span></div><button type="button" class="btn btn-outline" id="closePaginationBtn">بستن</button></div><div id="paginationPages" class="pagination-pages" aria-live="polite"></div></dialog><script src="book-studio.js"></script></body></html>
