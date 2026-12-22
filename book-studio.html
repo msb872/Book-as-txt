@@ -25,6 +25,13 @@
 <label>سربرگ صفحات<input id="runningHeader" type="text" placeholder="عنوان کوتاه سربرگ"></label>
 <label>پاصفحه صفحات<input id="runningFooter" type="text" placeholder="متن پاصفحه"></label>
 </section>
+<section class="panel"><div class="panel-heading"><h2>طراحی جلد و نشر</h2><span class="eyebrow">COVER</span></div>
+<label>زیرعنوان کتاب<input id="bookSubtitle" type="text" maxlength="180" placeholder="توضیح کوتاه زیر عنوان"></label>
+<label>سبک جلد<select id="coverStyle"><option value="modern">مدرن · حرفه‌ای</option><option value="classic">کلاسیک</option><option value="minimal">مینیمال</option></select></label>
+<label>متن تکمیلی جلد<input id="coverNote" type="text" maxlength="180" placeholder="مثلاً مجموعه مقالات یا ویرایش دوم"></label>
+<label>ناشر<input id="publisherName" type="text" maxlength="120" placeholder="نام ناشر (اختیاری)"></label>
+<label>شیوه نمایش اعداد صفحات<select id="pageNumberStyle"><option value="fa">فارسی · ۱، ۲، ۳</option><option value="en">لاتین · 1, 2, 3</option></select></label>
+</section>
 <section class="panel"><div class="panel-heading"><h2>ساختار کتاب</h2><span id="chapterCount" class="count">۰ فصل</span></div><div id="chapterList" class="chapter-list" aria-label="فصل‌های کتاب"></div><button id="addChapterBtn" class="btn btn-add">＋ افزودن فصل</button></section>
 <div class="sidebar-note">پروژه به‌طور خودکار در همین مرورگر ذخیره می‌شود. برای انتقال به دستگاه دیگر، «ذخیره پروژه JSON» را انتخاب کنید. تصاویر درج‌شده نیز در فایل پروژه ذخیره می‌شوند.</div>
 </aside>
