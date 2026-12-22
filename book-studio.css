@@ -75,3 +75,5 @@
 .preview-page-content figure[id],.preview-page-content table[id]{scroll-margin-top:12px}.book-visual-reference{color:#245d80;text-decoration:underline;text-decoration-style:dotted}
 
 .book-citation-ref{font-size:.82em;vertical-align:super;color:#245d80;text-decoration:none}.book-citation-ref:hover{text-decoration:underline}
+
+.book-editor img[role="presentation"]{outline:1px dashed #9aa5b1;outline-offset:2px}.book-editor table caption{caption-side:top;font-weight:600;text-align:center;padding:.35em}
