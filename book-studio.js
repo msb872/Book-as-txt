@@ -63,7 +63,24 @@ function buildPaginationPreview(){
    if(overflow()&&body.childNodes.length>nodes.length){
      nodes.forEach(n=>n.remove());makePage();nodes.forEach(n=>body.append(n));
    }
-   if(overflow()&&!hasContent())oversized++;
+   // A paragraph is the only text block that may flow across pages. Keep its
+   // inline markup intact by splitting a DOM Range at a word boundary.
+   if(overflow()&&nodes.length===1&&nodes[0].nodeType===1&&nodes[0].tagName==='P'&&body.childNodes.length===1){
+     let current=nodes[0],guard=0;
+     while(overflow()&&guard++<100){
+       const split=splitParagraphForPage(current,body.clientHeight);
+       if(!split){oversized++;break}
+       current.replaceWith(split.first);
+       makePage();
+       body.append(split.rest);
+       current=split.rest;
+     }
+     if(overflow()&&guard>=100)oversized++;
+   }else if(overflow()&&body.childNodes.length===nodes.length){
+     // Images, tables and other indivisible blocks are kept together and
+     // reported when their height exceeds a complete page.
+     oversized++;
+   }
  }
  makePage();
  book.chapters.forEach((chapter,index)=>{if(hasContent())makePage();chapterPages[chapter.id]=pages.length;const source=document.createElement('div');source.innerHTML=cleanHtml(chapter.html);
