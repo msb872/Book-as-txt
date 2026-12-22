@@ -39,7 +39,7 @@ function measureParagraphFragment(paragraph,fragment,width){
 function splitParagraphForPage(paragraph,available){
  const points=paragraphBoundaries(paragraph);if(points.length<2)return null;
  const width=paragraph.getBoundingClientRect().width;if(!width)return null;
- let lo=0,hi=points.length-1,best=0;
+ let lo=0,hi=points.length-1,best=-1;
  while(lo<=hi){const mid=(lo+hi)>>1,frag=rangeFragment(paragraph,null,points[mid]),h=measureParagraphFragment(paragraph,frag.cloneNode(true),width);if(h<=available+1){best=mid;lo=mid+1}else hi=mid-1}
  if(best<0||best>=points.length-1)return null;
  const cut=points[best],first=rangeFragment(paragraph,null,cut),rest=rangeFragment(paragraph,cut,null);
