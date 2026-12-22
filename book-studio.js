@@ -85,7 +85,7 @@ function buildPaginationPreview(){
      // Split long tables by rows. Repeat the table header on continuation
      // pages and never split an individual row.
      const sourceTable=nodes[0],rows=Array.from(sourceTable.rows);
-     if(rows.length){
+     if(rows.length&&!rows.some(row=>Array.from(row.cells).some(cell=>cell.rowSpan>1))){
        const makeTableSegment=()=>{
          const table=sourceTable.cloneNode(false);
          Array.from(sourceTable.children).filter(el=>/^(CAPTION|COLGROUP)$/.test(el.tagName)).forEach(el=>table.append(el.cloneNode(true)));
