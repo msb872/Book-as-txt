@@ -76,9 +76,33 @@ function buildPaginationPreview(){
        current=split.rest;
      }
      if(overflow()&&guard>=100)oversized++;
+   }else if(overflow()&&body.childNodes.length===nodes.length&&nodes.length===1&&nodes[0].nodeType===1&&nodes[0].tagName==='IMG'){
+     // Scale a standalone image to the usable height of the page while
+     // preserving its aspect ratio.
+     const img=nodes[0];img.style.maxWidth='100%';img.style.maxHeight=Math.max(80,body.clientHeight-8)+'px';img.style.width='auto';img.style.height='auto';img.style.objectFit='contain';img.style.display='block';img.style.marginInline='auto';
+     if(overflow())oversized++;
+   }else if(overflow()&&body.childNodes.length===nodes.length&&nodes.length===1&&nodes[0].nodeType===1&&nodes[0].tagName==='TABLE'){
+     // Split long tables by rows. Repeat the table header on continuation
+     // pages and never split an individual row.
+     const sourceTable=nodes[0],rows=Array.from(sourceTable.rows);
+     if(rows.length){
+       const makeTableSegment=()=>{
+         const table=sourceTable.cloneNode(false);
+         Array.from(sourceTable.children).filter(el=>/^(CAPTION|COLGROUP)$/.test(el.tagName)).forEach(el=>table.append(el.cloneNode(true)));
+         if(sourceTable.tHead)table.append(sourceTable.tHead.cloneNode(true));
+         const tbody=document.createElement('tbody');table.append(tbody);body.append(table);return tbody;
+       };
+       sourceTable.remove();let tbody=makeTableSegment();
+       rows.forEach(row=>{
+         const copy=row.cloneNode(true);tbody.append(copy);
+         if(overflow()&&tbody.rows.length>1){
+           copy.remove();makePage();tbody=makeTableSegment();tbody.append(copy);
+         }
+         if(overflow()&&tbody.rows.length===1)oversized++;
+       });
+     }else oversized++;
    }else if(overflow()&&body.childNodes.length===nodes.length){
-     // Images, tables and other indivisible blocks are kept together and
-     // reported when their height exceeds a complete page.
+     // Other indivisible blocks are kept together and reported if too tall.
      oversized++;
    }
  }
