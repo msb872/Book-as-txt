@@ -156,6 +156,7 @@ function buildPaginationPreview(){
    appendGroup(group);
  }
  });
+ const visuals=collectVisualItems();const addBackmatter=(title,lines)=>{if(!lines.length)return;makePage();const h=document.createElement('h1');h.className='preview-chapter-title';h.textContent=title;appendGroup([h]);lines.forEach(line=>{const p=document.createElement('p');p.textContent=line;appendGroup([p])})};addBackmatter('فهرست تصاویر',visuals.figures.map((x,i)=>(i+1)+'. '+x.caption+' · '+x.chapter));addBackmatter('فهرست جدول‌ها',visuals.tables.map((x,i)=>(i+1)+'. '+x.caption+' · '+x.chapter));const notes=(book.notes||[]).filter(n=>n&&n.text);addBackmatter('یادداشت‌ها',notes.map((n,i)=>(i+1)+'. '+n.text));const refs=String(book.bibliography||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);addBackmatter('کتابنامه',refs);
  const bodyPageCount=pages.filter(page=>page.dataset.pageKind==='body').length;
  tocRows.forEach(item=>{item.number.textContent=chapterPages[item.chapter.id]===undefined?'':pageNumber(chapterPages[item.chapter.id])});
  let frontNumber=0,bodyNumber=0;
@@ -191,6 +192,7 @@ $('bookTitle').value=book.title;$('bookAuthor').value=book.author;$('pageSize').
 $('bibliographyText').addEventListener('input',e=>{book.bibliography=e.target.value.slice(0,30000);persist()});
 $('footnoteBtn').addEventListener('click',()=>{const text=prompt('متن یادداشت پایانی را وارد کنید:');if(!text||!text.trim())return;const id='note-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);book.notes=Array.isArray(book.notes)?book.notes:[];book.notes.push({id,text:text.trim().slice(0,3000)});document.execCommand('insertHTML',false,'<sup class="book-footnote-ref" data-note-id="'+id+'">'+book.notes.length+'</sup>');$('chapterEditor').focus();saveActive();persist()});
 $('preflightBtn').addEventListener('click',runPreflight);
+$('chapterRefBtn').addEventListener('click',()=>{const options=book.chapters.map((c,i)=>(i+1)+'. '+c.title).join('\n');const value=prompt('شماره فصل مقصد را وارد کنید:\n'+options);const index=Number(value)-1;if(!Number.isInteger(index)||index<0||index>=book.chapters.length){alert('شماره فصل معتبر نیست.');return}const label='فصل '+(index+1)+' · '+book.chapters[index].title;document.execCommand('insertHTML',false,'<a href="#chapter-'+index+'">'+escapeText(label)+'</a>');$('chapterEditor').focus();saveActive();persist()});
 $('chapterEditor').addEventListener('input',()=>{saveActive();countWords();persist()});
 $('chapterEditor').addEventListener('paste',e=>{e.preventDefault();const cd=e.clipboardData,html=cd.getData('text/html');if(html)document.execCommand('insertHTML',false,cleanHtml(html));else document.execCommand('insertText',false,cd.getData('text/plain'));saveActive();countWords();persist()});
 document.querySelectorAll('[data-command]').forEach(b=>b.addEventListener('click',()=>{document.execCommand(b.dataset.command,false,b.dataset.value||null);$('chapterEditor').focus();saveActive();persist()}));
