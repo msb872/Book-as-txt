@@ -64,3 +64,6 @@
 .preview-toc-page .preview-running-header{font-weight:700;color:#526b80}
 @media print{.preview-cover-art{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 @media(max-width:600px){.preview-cover-art{padding:12% 8%}.preview-cover-art .cover-title{font-size:22px}.preview-toc-entry{font-size:10pt}}
+
+/* Phase 6: editorial controls, alternating page furniture and image captions */
+.preview-page{position:relative}.preview-watermark{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:0;font-size:34pt;font-weight:800;color:rgba(60,75,90,.09);transform:rotate(-32deg);white-space:nowrap}.preview-page-content,.preview-running-header,.preview-running-footer{position:relative;z-index:1}.preview-page-content figure{margin:5mm auto;text-align:center;break-inside:avoid;page-break-inside:avoid}.preview-page-content figcaption,.chapter-editor figcaption{font-size:9pt;color:#687989;margin-top:2mm;text-align:center}.chapter-editor figure{margin:18px auto;text-align:center;break-inside:avoid}.chapter-editor figure img{margin:0 auto}
