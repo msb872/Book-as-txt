@@ -28,3 +28,11 @@
 .preview-page-content td,.preview-page-content th{border:1px solid #aebbc5;padding:2mm}
 .preview-running-footer{flex:none;border-top:1px solid #e6ebef;padding-top:4mm;margin-top:4mm;font-size:8pt;color:#8995a0;display:flex;justify-content:space-between}
 @media(max-width:600px){.pagination-pages{padding:10px}.preview-page{max-width:100%;height:auto;min-height:650px;aspect-ratio:148/210}.pagination-toolbar{padding:10px}}
+
+/* Phase 3: keep headings with following content and protect visual blocks */
+.preview-page-content h1,.preview-page-content h2,.preview-page-content h3,.preview-page-content h4{break-after:avoid;page-break-after:avoid}
+.preview-page-content p{orphans:3;widows:3}
+.preview-page-content img,.preview-page-content table,.preview-page-content figure{break-inside:avoid;page-break-inside:avoid}
+.preview-page-content tr{break-inside:avoid;page-break-inside:avoid}
+.pagination-actions{display:flex;align-items:center;gap:8px}
+@media(max-width:600px){.pagination-actions{gap:5px}.pagination-actions .btn{padding:7px 9px;font-size:10px}}
