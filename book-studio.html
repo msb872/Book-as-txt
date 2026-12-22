@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#183b56"><meta name="description" content="محیط حرفه‌ای نگارش و صفحه‌آرایی کتاب با خروجی HTML و PDF">
+<title>Book Studio | Book-as-txt</title><link rel="stylesheet" href="book-studio.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">B</span><span>Book-as-txt <small>Book Studio</small></span></a>
+<div class="top-actions"><span id="saveStatus" class="save-status" role="status">ذخیره خودکار فعال است</span>
+<button class="btn btn-quiet" id="newBookBtn">کتاب جدید</button>
+<button class="btn btn-outline" id="exportJsonBtn">ذخیره پروژه JSON</button>
+<label class="btn btn-outline file-label" for="importJsonInput">بازیابی JSON</label><input id="importJsonInput" type="file" accept=".json,application/json" hidden>
+<button class="btn btn-outline" id="exportHtmlBtn">خروجی HTML</button><button class="btn btn-primary" id="exportPdfBtn">چاپ / ذخیره PDF</button></div></header>
+<main class="workspace">
+<aside class="sidebar">
+<section class="panel"><div class="panel-heading"><h2>مشخصات کتاب</h2><span class="eyebrow">PROJECT</span></div>
+<label>عنوان کتاب<input id="bookTitle" type="text" placeholder="عنوان کتاب"></label>
+<label>نویسنده<input id="bookAuthor" type="text" placeholder="نام نویسنده"></label>
+<label>اندازه صفحه<select id="pageSize"><option value="A5">A5 · کتاب</option><option value="A4">A4 · گزارش</option><option value="Letter">Letter</option></select></label>
+<label>فونت متن<select id="bookFont"><option value="Tahoma, Arial, sans-serif">Tahoma / پیش‌فرض</option><option value="Arial, sans-serif">Arial</option><option value="Georgia, serif">Georgia</option><option value="Vazirmatn, Tahoma, sans-serif">Vazirmatn</option></select></label>
+<label>سربرگ صفحات<input id="runningHeader" type="text" placeholder="عنوان کوتاه سربرگ"></label>
+<label>پاصفحه صفحات<input id="runningFooter" type="text" placeholder="متن پاصفحه"></label>
+</section>
+<section class="panel"><div class="panel-heading"><h2>ساختار کتاب</h2><span id="chapterCount" class="count">۰ فصل</span></div><div id="chapterList" class="chapter-list" aria-label="فصل‌های کتاب"></div><button id="addChapterBtn" class="btn btn-add">＋ افزودن فصل</button></section>
+<div class="sidebar-note">پروژه به‌طور خودکار در همین مرورگر ذخیره می‌شود. برای انتقال به دستگاه دیگر، «ذخیره پروژه JSON» را انتخاب کنید. تصاویر درج‌شده نیز در فایل پروژه ذخیره می‌شوند.</div>
+</aside>
+<section class="editor-area"><div class="editor-heading"><div><span class="eyebrow">MANUSCRIPT</span><h1 id="currentChapterHeading">فصل اول</h1></div><div class="editor-tools"><button class="btn btn-outline btn-small" id="renameChapterBtn">تغییر نام فصل</button><button class="btn btn-danger btn-small" id="deleteChapterBtn">حذف فصل</button></div></div>
+<div class="toolbar" role="toolbar" aria-label="ابزارهای ویرایش متن">
+<button data-command="bold" title="ضخیم"><b>B</b></button><button data-command="italic" title="ایتالیک"><i>I</i></button><button data-command="underline" title="زیرخط"><u>U</u></button><span class="tool-separator"></span>
+<button data-command="formatBlock" data-value="h2">عنوان بخش</button><button data-command="formatBlock" data-value="h3">عنوان فرعی</button><button data-command="formatBlock" data-value="p">متن</button><button data-command="formatBlock" data-value="blockquote">❞ نقل‌قول</button><span class="tool-separator"></span>
+<button data-command="insertUnorderedList">• فهرست</button><button data-command="insertOrderedList">۱. فهرست</button><button id="linkBtn">پیوند</button><button id="tableBtn">جدول</button><button id="imageBtn">تصویر</button><input id="imageInput" type="file" accept="image/*" hidden><span class="tool-separator"></span>
+<button data-command="justifyRight">≡ راست</button><button data-command="justifyCenter">≡ وسط</button><button data-command="justifyLeft">≡ چپ</button><button data-command="removeFormat">پاک‌کردن قالب</button><button data-command="undo">↶</button><button data-command="redo">↷</button>
+</div>
+<div class="writing-canvas"><article class="paper" id="paper"><div class="paper-running-title" id="paperBookTitle"></div><div id="chapterEditor" class="chapter-editor" contenteditable="true" spellcheck="true" aria-label="متن فصل"><h1>فصل اول</h1><p>نوشتن کتاب خود را از اینجا آغاز کنید...</p></div><div class="paper-footer"><span id="paperAuthor"></span><span id="paperFooterText">Book-as-txt</span></div></article></div>
+<footer class="editor-footer"><span id="wordCount">۰ واژه</span><span>برای درج جدول یا تصویر، از نوار ابزار استفاده کنید.</span></footer>
+</section></main>
+<dialog id="newBookDialog"><form method="dialog" class="dialog-card"><h2>ایجاد کتاب جدید</h2><p>با ایجاد کتاب جدید، پروژه فعال جایگزین می‌شود. در صورت نیاز ابتدا از پروژه فعلی خروجی JSON بگیرید.</p><label>عنوان کتاب<input id="newBookTitle" placeholder="عنوان کتاب جدید"></label><div class="dialog-actions"><button class="btn btn-outline" value="cancel">انصراف</button><button class="btn btn-primary" id="confirmNewBook" value="default">ایجاد کتاب</button></div></form></dialog>
+<script src="book-studio.js"></script></body></html>
