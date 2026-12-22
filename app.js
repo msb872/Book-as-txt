@@ -76,7 +76,7 @@ for (let ci = 0; ci < catArr.length; ci++) {
     studioBtn.title = "ساخت فصل‌های کتاب از فایل‌های TXT این دسته";
     studioBtn.addEventListener("click", function (e) {
         e.stopPropagation();
-        const hasTxt = catFiles.some(file => /\\.txt$/i.test(file.name || ""));
+        const hasTxt = catFiles.some(file => /\.txt$/i.test(file.name || ""));
         if (!hasTxt) {
             toast("⚠️ این دسته فایل TXT ندارد", "warning");
             return;
