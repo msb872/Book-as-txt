@@ -18,13 +18,40 @@ function escapeText(s){return String(s||'').replace(/[&<>"]/g,ch=>({'&':'&amp;',
 function slug(s){return String(s||'book').trim().replace(/[^\u0600-\u06FF\w-]+/g,'-').replace(/^-|-$/g,'')||'book'}
 function download(name,data,type){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function chapterBody(c){const d=new DOMParser().parseFromString('<div>'+cleanHtml(c.html)+'</div>','text/html'),r=d.body.firstElementChild,h=r.querySelector('h1');if(h)h.remove();return r.innerHTML}
-function buildBookHtml(){saveActive();const title=escapeText(book.title||'کتاب'),author=escapeText(book.author),header=escapeText(book.header||book.title),footer=escapeText(book.footer||'');const toc=book.chapters.map((c,i)=>'<li><a href="#chapter-'+i+'">'+(i+1)+'. '+escapeText(c.title)+'</a></li>').join(''),sections=book.chapters.map((c,i)=>'<section class="chapter" id="chapter-'+i+'"><h1>'+(i+1)+'. '+escapeText(c.title)+'</h1>'+chapterBody(c)+'</section>').join('');return '<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>*{box-sizing:border-box}body{font-family:'+book.font+';direction:rtl;line-height:'+String(Number(book.lineHeight)||1.8)+';font-size:'+String(Number(book.fontSize)||12)+'pt;color:#263746;max-width:760px;margin:40px auto;padding:0 24px}.cover{text-align:center;padding:25vh 0 15vh;break-after:page}.cover h1{font-size:2.5em}.toc{break-after:page}.chapter{break-before:page}.chapter h1{color:#183b56;border-bottom:1px solid #ddd;padding-bottom:12px}img{max-width:100%;height:auto;break-inside:avoid}table{width:100%;border-collapse:collapse;margin:18px 0}td,th{border:1px solid #aebbc5;padding:7px}th{background:#edf3f7}blockquote{border-right:3px solid #8ab;padding:8px 18px;background:#f7f9fb}.book-page-break{break-before:page;page-break-before:always;height:0;border:0;margin:0}.running-header{position:running(bookHeader)}.running-footer{position:running(bookFooter)}@page{size:'+book.pageSize+';margin:'+(book.pageMargin==='wide'?'25mm':book.pageMargin==='narrow'?'12mm':'18mm')+';@top-center{content:"'+header+'";font-size:9pt;color:#78838d;border-bottom:1px solid #ddd;width:100%;padding-bottom:5mm}@bottom-center{content:"'+footer+'  ·  صفحه " counter(page);font-size:9pt;color:#78838d}}@media(max-width:700px){body{margin:15px auto}}@media print{body{margin:0;max-width:none;padding:0}}</style></head><body><header class="cover"><h1>'+title+'</h1><p>'+author+'</p></header><nav class="toc"><h1>فهرست مطالب</h1><ol>'+toc+'</ol></nav>'+sections+'</body></html>'}
+function buildBookHtml(){saveActive();const title=escapeText(book.title||'کتاب'),author=escapeText(book.author),header=escapeText(book.header||book.title),footer=escapeText(book.footer||'');const toc=book.chapters.map((c,i)=>'<li><a href="#chapter-'+i+'">'+(i+1)+'. '+escapeText(c.title)+'</a>'+(window.bookStudioChapterPages&&window.bookStudioChapterPages[c.id]?' <span class="toc-page">'+fa(window.bookStudioChapterPages[c.id])+'</span>':'')+'</li>').join(''),sections=book.chapters.map((c,i)=>'<section class="chapter" id="chapter-'+i+'"><h1>'+(i+1)+'. '+escapeText(c.title)+'</h1>'+chapterBody(c)+'</section>').join('');return '<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>*{box-sizing:border-box}body{font-family:'+book.font+';direction:rtl;line-height:'+String(Number(book.lineHeight)||1.8)+';font-size:'+String(Number(book.fontSize)||12)+'pt;color:#263746;max-width:760px;margin:40px auto;padding:0 24px}.cover{text-align:center;padding:25vh 0 15vh;break-after:page}.cover h1{font-size:2.5em}.toc{break-after:page}.toc-page{float:left;color:#78838d;font-variant-numeric:tabular-nums}.chapter{break-before:page}.chapter h1{color:#183b56;border-bottom:1px solid #ddd;padding-bottom:12px}img{max-width:100%;height:auto;break-inside:avoid}table{width:100%;border-collapse:collapse;margin:18px 0}td,th{border:1px solid #aebbc5;padding:7px}th{background:#edf3f7}blockquote{border-right:3px solid #8ab;padding:8px 18px;background:#f7f9fb}.book-page-break{break-before:page;page-break-before:always;height:0;border:0;margin:0}.running-header{position:running(bookHeader)}.running-footer{position:running(bookFooter)}@page{size:'+book.pageSize+';margin:'+(book.pageMargin==='wide'?'25mm':book.pageMargin==='narrow'?'12mm':'18mm')+';@top-center{content:"'+header+'";font-size:9pt;color:#78838d;border-bottom:1px solid #ddd;width:100%;padding-bottom:5mm}@bottom-center{content:"'+footer+'  ·  صفحه " counter(page);font-size:9pt;color:#78838d}}@media(max-width:700px){body{margin:15px auto}}@media print{body{margin:0;max-width:none;padding:0}}</style></head><body><header class="cover"><h1>'+title+'</h1><p>'+author+'</p></header><nav class="toc"><h1>فهرست مطالب</h1><ol>'+toc+'</ol></nav>'+sections+'</body></html>'}
+
+
+function paragraphBoundaries(paragraph){
+ const doc=paragraph.ownerDocument,walker=doc.createTreeWalker(paragraph,NodeFilter.SHOW_TEXT),items=[];let node;
+ while((node=walker.nextNode())){const text=node.nodeValue||'';for(let i=0;i<text.length;i++){if(/\\s/.test(text[i]))items.push({node,offset:i+1})}if(text.length)items.push({node,offset:text.length})}
+ const seen=new Set();return items.filter(x=>{const k=x.node===items[0]?.node?x.offset:null;const key=items.indexOf(x);if(seen.has(key))return false;seen.add(key);return true})
+}
+function rangeFragment(paragraph,start,end){
+ const range=document.createRange();if(start)range.setStart(start.node,start.offset);else range.selectNodeContents(paragraph);
+ if(end)range.setEnd(end.node,end.offset);else range.setEndAfter(paragraph.lastChild||paragraph);
+ return range.cloneContents()
+}
+function measureParagraphFragment(paragraph,fragment,width){
+ const probe=document.createElement('div'),style=getComputedStyle(paragraph);
+ probe.style.cssText='position:absolute;visibility:hidden;left:-100000px;top:0;width:'+width+'px;direction:'+style.direction+';font-family:'+style.fontFamily+';font-size:'+style.fontSize+';font-weight:'+style.fontWeight+';font-style:'+style.fontStyle+';line-height:'+style.lineHeight+';letter-spacing:'+style.letterSpacing+';text-align:'+style.textAlign+';white-space:normal;overflow-wrap:anywhere;box-sizing:border-box';
+ const p=paragraph.cloneNode(false);p.style.margin=style.margin;p.style.padding=style.padding;p.style.border=style.border;p.append(fragment);probe.append(p);document.body.append(probe);const height=p.getBoundingClientRect().height;probe.remove();return height
+}
+function splitParagraphForPage(paragraph,available){
+ const points=paragraphBoundaries(paragraph);if(points.length<2)return null;
+ const width=paragraph.getBoundingClientRect().width;if(!width)return null;
+ let lo=0,hi=points.length-1,best=-1;
+ while(lo<=hi){const mid=(lo+hi)>>1,frag=rangeFragment(paragraph,null,points[mid]),h=measureParagraphFragment(paragraph,frag.cloneNode(true),width);if(h<=available+1){best=mid;lo=mid+1}else hi=mid-1}
+ if(best<0||best>=points.length-1)return null;
+ const cut=points[best],first=rangeFragment(paragraph,null,cut),rest=rangeFragment(paragraph,cut,null);
+ const a=paragraph.cloneNode(false),b=paragraph.cloneNode(false);a.append(first);b.append(rest);
+ return {first:a,rest:b}
+}
 
 function buildPaginationPreview(){
  saveActive();const host=$('paginationPages');host.replaceChildren();
  const size=({A5:['148mm','210mm'],A4:['210mm','297mm'],Letter:['8.5in','11in']})[book.pageSize]||['148mm','210mm'];
  const margin=({normal:'18mm',narrow:'12mm',wide:'25mm'})[book.pageMargin]||'18mm';
- let pages=[],body=null,oversized=0;
+ let pages=[],body=null,oversized=0,chapterPages={};
  function makePage(){const page=document.createElement('article');page.className='preview-page';page.style.setProperty('--preview-width',size[0]);page.style.setProperty('--preview-height',size[1]);page.style.setProperty('--preview-margin',margin);page.style.fontFamily=book.font;
  const head=document.createElement('header');head.className='preview-running-header';head.textContent=book.header||book.title;
  body=document.createElement('div');body.className='preview-page-content';body.style.fontSize=(Number(book.fontSize)||12)+'pt';body.style.lineHeight=String(Number(book.lineHeight)||1.8);
@@ -39,8 +66,8 @@ function buildPaginationPreview(){
    if(overflow()&&!hasContent())oversized++;
  }
  makePage();
- book.chapters.forEach((chapter,index)=>{const source=document.createElement('div');source.innerHTML=cleanHtml(chapter.html);
- const heading=document.createElement('h1');heading.className='preview-chapter-title';heading.textContent=(index+1)+'. '+chapter.title;
+ book.chapters.forEach((chapter,index)=>{if(hasContent())makePage();chapterPages[chapter.id]=pages.length;const source=document.createElement('div');source.innerHTML=cleanHtml(chapter.html);
+ const heading=document.createElement('h1');heading.className='preview-chapter-title';heading.textContent=(index+1)+'. '+chapter.title+' · صفحه '+fa(pages.length);
  const nodes=[heading,...Array.from(source.childNodes).map(n=>n.cloneNode(true))];
  for(let i=0;i<nodes.length;i++){
    const node=nodes[i];
@@ -51,7 +78,7 @@ function buildPaginationPreview(){
  }
  });
  pages.forEach((page,i)=>{const n=document.createElement('span');n.className='preview-page-number';n.textContent='صفحه '+fa(i+1)+' از '+fa(pages.length);page.querySelector('.preview-running-footer').append(' · ',n)});
- $('paginationSummary').textContent=fa(pages.length)+' صفحه · '+fa(book.chapters.length)+' فصل'+(oversized?' · '+fa(oversized)+' بلوک بلندتر از ظرفیت صفحه':'');$('paginationDialog').showModal()
+ window.bookStudioChapterPages=chapterPages;pages.forEach(page=>page.querySelectorAll('.preview-chapter-title').forEach(h=>{const m=h.textContent.match(/ · صفحه (.+)$/);if(m)h.dataset.chapterPage=m[1]}));$('paginationSummary').textContent=fa(pages.length)+' صفحه · '+fa(book.chapters.length)+' فصل'+(oversized?' · '+fa(oversized)+' بلوک غیرمتنی بلندتر از ظرفیت صفحه':'');$('paginationDialog').showModal()
 }
 function printPaginationPreview(){
  const pages=[...$('paginationPages').querySelectorAll('.preview-page')];if(!pages.length){buildPaginationPreview();return}
