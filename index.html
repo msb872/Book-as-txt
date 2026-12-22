@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#3498db">
-  <meta name="description" content="مدیریت، دسته‌بندی، ویرایش و جستجوی فایل‌های متنی در یک برنامه نصب‌پذیر">
+  <meta name="theme-color" content="#101d32">
+  <meta name="description" content="مدیریت، دسته‌بندی، ویرایش و جستجوی فایل‌های متنی در یک فضای کاری حرفه‌ای">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Text2Html">
-  <title>Text2Html v5.1</title>
+  <title>Text2Html | فضای کار متون</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
@@ -18,89 +18,113 @@
 <body>
 <header class="header">
   <div class="header-inner">
-    <div class="header-title">📄 Text2Html v5.1</div>
-    <div class="header-buttons">
+    <a class="brand-lockup" href="./index.html" aria-label="صفحه اصلی Text2Html">
+      <span class="brand-symbol">T<span>2</span></span>
+      <span class="brand-copy"><strong>Text2Html</strong><small>فضای مدیریت و نگارش متون</small></span>
+    </a>
+    <nav class="header-buttons" aria-label="ابزارهای اصلی">
       <button id="toggleAllBtn">📂 همه</button>
-      <button id="exportHtmlBtn">🌐 HTML</button>
-      <a href="./book-studio.html" style="display:inline-block;padding:6px 12px;background:#183b56;color:#fff;border-radius:6px;text-decoration:none;font-size:13px">📚 Book Studio</a>
-      <button id="exportJsonBtn">📋 JSON</button>
-      <label for="importJsonInput" style="padding:6px 12px;background:var(--primary);color:#fff;border-radius:6px;cursor:pointer;font-size:13px;user-select:none">📥 JSON</label>
-      <input type="file" id="importJsonInput" accept=".json" style="display:none">
-      <button id="exportZipBtn">📦 ZIP</button>
-      <button id="saveFilesBtn">💾 ذخیره</button>
-      <button id="clearAllBtn" class="danger">🗑️ پاک کردن</button>
+      <button id="exportHtmlBtn">🌐 خروجی HTML</button>
+      <a class="book-studio-link" href="./book-studio.html"><span>▤</span> استودیو کتاب</a>
+      <button id="exportJsonBtn">📋 خروجی JSON</button>
+      <label for="importJsonInput">📥 ورود JSON</label>
+      <input type="file" id="importJsonInput" accept=".json" hidden>
+      <button id="exportZipBtn">📦 خروجی ZIP</button>
+      <button id="saveFilesBtn" class="save-action">💾 ذخیره</button>
       <button id="undoBtn" disabled>↩️ بازگردانی</button>
       <button id="installAppBtn" type="button">📲 نصب برنامه</button>
-      <button id="darkToggle" style="background:transparent;border:1px solid #aaa;color:var(--text)">🌙</button>
-      <button id="helpBtn" style="background:#eee;color:#333">❓</button>
-    </div>
+      <button id="darkToggle" class="theme-action" aria-label="تغییر پوسته">◐</button>
+      <button id="helpBtn" class="help-action" aria-label="راهنما">؟</button>
+      <button id="clearAllBtn" class="danger">🗑️ پاک کردن</button>
+    </nav>
   </div>
 </header>
-<div class="main">
-  <div class="info-bar" id="infoBar">⏳ در حال بارگذاری...</div>
-  <div class="drop-area" id="dropArea">
-    <p>📂 فایل‌های خود را اینجا بکشید و رها کنید</p>
+<main class="main">
+  <section class="workspace-intro">
+    <div class="intro-copy">
+      <span class="intro-kicker"><i></i> محیط کاری شما</span>
+      <h1>همه متن‌ها، <em>یک‌جا و منظم.</em></h1>
+      <p>فایل‌ها را وارد کنید، دسته‌بندی کنید، ویرایش کنید و هر زمان خواستید خروجی بگیرید.</p>
+    </div>
+    <div class="intro-mark" aria-hidden="true"><span>TXT</span><b>↗</b><span>HTML</span></div>
+  </section>
+  <div class="info-bar" id="infoBar" role="status">⏳ در حال بارگذاری...</div>
+  <section class="drop-area" id="dropArea" aria-label="افزودن فایل">
+    <div class="upload-icon" aria-hidden="true">↑</div>
+    <h2>فایل‌هایتان را به فضای کار اضافه کنید</h2>
+    <p>فایل‌ها را اینجا بکشید و رها کنید یا از دستگاه خود انتخاب کنید.</p>
     <div class="drop-controls">
-      <input type="text" id="catInput" list="catList" placeholder="دسته‌بندی...">
+      <input type="text" id="catInput" list="catList" placeholder="نام دسته‌بندی">
       <datalist id="catList"></datalist>
-      <button id="selectFilesBtn">📎 انتخاب فایل‌ها</button>
-      <button id="addFilesBtn">➕ افزودن</button>
-      <input type="file" id="fileInput" accept=".txt,.bat,.css,.js,.html,.json,.xml,.md,.csv,.log" multiple style="display:none">
+      <button id="selectFilesBtn">انتخاب فایل‌ها</button>
+      <button id="addFilesBtn" class="secondary-add">افزودن فایل</button>
+      <input type="file" id="fileInput" accept=".txt,.bat,.css,.js,.html,.json,.xml,.md,.csv,.log" multiple hidden>
     </div>
     <div class="progress-bar" id="progressBar"><div class="fill" id="progressFill"></div></div>
-    <p style="font-size:12px;color:#888;margin-top:8px">فرمت‌ها: txt, bat, css, js, html, json, xml, md, csv, log</p>
-  </div>
-  <div class="manual-section">
-    <h3>✏️ افزودن فایل دستی</h3>
-    <div class="manual-grid">
-      <div><label for="manualName">نام فایل:</label><input type="text" id="manualName" placeholder="مثلاً script.js"></div>
-      <div><label for="manualCat">دسته‌بندی:</label><input type="text" id="manualCat" list="catList" placeholder="انتخاب یا ایجاد"></div>
+    <small>فرمت‌های پشتیبانی‌شده: TXT، BAT، CSS، JS، HTML، JSON، XML، MD، CSV و LOG</small>
+  </section>
+  <section class="manual-section">
+    <div class="section-heading">
+      <div><span class="section-kicker">ایجاد محتوا</span><h2>افزودن فایل متنی</h2></div>
+      <span class="section-icon">＋</span>
     </div>
-    <label for="manualContent">محتوای فایل:</label>
-    <textarea id="manualContent" placeholder="محتوای فایل را وارد کنید..."></textarea>
-    <button id="manualAddBtn">➕ افزودن فایل دستی</button>
-  </div>
-  <div id="filesList"></div>
-  <div class="search-section">
-    <h3>🔍 جستجو در محتوای فایل‌ها</h3>
-    <input type="text" id="searchInput" placeholder="عبارت جستجو..." autocomplete="off">
-    <div class="search-results" id="searchResults"><p style="color:#888">عبارتی وارد نشده است.</p></div>
+    <div class="manual-grid">
+      <div><label for="manualName">نام فایل</label><input type="text" id="manualName" placeholder="مثلاً notes.txt"></div>
+      <div><label for="manualCat">دسته‌بندی</label><input type="text" id="manualCat" list="catList" placeholder="انتخاب یا ایجاد دسته"></div>
+    </div>
+    <label for="manualContent">محتوای فایل</label>
+    <textarea id="manualContent" placeholder="متن خود را اینجا بنویسید..."></textarea>
+    <button id="manualAddBtn">＋ ایجاد فایل متنی</button>
+  </section>
+  <section class="files-section" aria-label="فایل‌های ذخیره‌شده">
+    <div class="section-heading files-heading">
+      <div><span class="section-kicker">کتابخانه شخصی</span><h2>فایل‌ها و دسته‌بندی‌ها</h2></div>
+      <span class="section-hint">برای باز کردن هر دسته روی آن کلیک کنید</span>
+    </div>
+    <div id="filesList"></div>
+  </section>
+  <section class="search-section">
+    <div class="section-heading">
+      <div><span class="section-kicker">جستجوی هوشمند</span><h2>جستجو در محتوای فایل‌ها</h2></div>
+      <span class="section-icon">⌕</span>
+    </div>
+    <input type="text" id="searchInput" placeholder="عبارت موردنظر را جستجو کنید..." autocomplete="off" aria-label="عبارت جستجو">
+    <div class="search-results" id="searchResults"><p>برای مشاهده نتایج، عبارتی وارد کنید.</p></div>
     <div class="search-actions" id="searchActions">
       <button class="search-action-btn success" id="saveSearchResultsBtn">💾 ذخیره نتایج جستجو</button>
       <button class="search-action-btn primary" id="saveSearchTextsBtn">📄 ذخیره متن‌های شامل عبارت</button>
       <button class="search-action-btn warning" id="saveSearchJsonBtn">📋 ذخیره نتایج (JSON)</button>
-      <button class="search-action-btn print" id="printSearchResultsBtn">🖨️ پرینت نتایج جستجو</button>
+      <button class="search-action-btn print" id="printSearchResultsBtn">🖨️ چاپ نتایج جستجو</button>
       <span class="search-stats" id="searchStats"></span>
     </div>
     <div class="search-notice" id="searchNotice"></div>
-  </div>
-</div>
+  </section>
+</main>
 <div class="modal" id="helpModal">
   <div class="modal-content">
-    <button class="close" id="closeHelp">&times;</button>
-    <h3>📖 راهنما</h3>
+    <button class="close" id="closeHelp" aria-label="بستن">&times;</button>
+    <h3>راهنمای استفاده</h3>
     <ul>
-      <li><b>افزودن فایل:</b> کشیدن و رها کردن یا دکمه انتخاب فایل</li>
+      <li><b>افزودن فایل:</b> کشیدن و رها کردن یا انتخاب فایل از دستگاه</li>
       <li><b>فرمت‌ها:</b> txt, bat, css, js, html, json, xml, md, csv, log</li>
-      <li><b>دسته‌بندی:</b> می‌توانید دسته جدید ایجاد کنید</li>
+      <li><b>دسته‌بندی:</b> امکان ایجاد دسته‌های دلخواه و تغییر نام آن‌ها</li>
       <li><b>ویرایش:</b> روی نام دسته یا فایل کلیک کنید</li>
+      <li><b>خروجی:</b> HTML، JSON، ZIP و ذخیره فایل‌ها</li>
+      <li><b>جستجو:</b> جستجو در محتوای تمام فایل‌ها</li>
+      <li><b>استودیو کتاب:</b> نگارش فصل‌بندی‌شده و خروجی HTML و PDF</li>
+      <li><b>نصب موبایل:</b> از دکمه نصب یا گزینه Add to Home Screen استفاده کنید</li>
+      <li><b>استفاده آفلاین:</b> پس از بارگذاری اولیه، فایل‌های برنامه در دسترس آفلاین خواهند بود</li>
       <li><b>میانبر:</b> A = باز/بسته کردن همه، Ctrl+Z = بازگردانی</li>
-      <li><b>خروجی:</b> HTML, JSON, ZIP, ذخیره فایل‌ها</li>
-      <li><b>جستجو:</b> با تایپ عبارت، نتایج نمایش داده می‌شود</li>
-      <li><b>خروجی HTML:</b> دارای دکمه‌های باز/بسته، ویرایش، کپی، پرینت و حذف و جستجو</li>
-      <li><b>نصب موبایل:</b> در اندروید از دکمه «نصب برنامه» و در iPhone از Share ← Add to Home Screen استفاده کنید</li>
-      <li><b>استفاده آفلاین:</b> پس از یک بار باز کردن برنامه با اینترنت، فایل‌های اصلی در دسترس آفلاین خواهند بود</li>
-      <li><b>نسخه:</b> ۵.۱ - نسخه نصب‌پذیر</li>
     </ul>
   </div>
 </div>
 <div class="modal" id="authorModal">
   <div class="modal-content">
-    <button class="close" id="closeAuthor">&times;</button>
-    <h3>👤 نویسنده</h3>
-    <p><b>نام:</b> مصیب خانی</p><p><b>تلفن:</b> ۰۹۱۷۳۲۰۶۰۵۲</p><p><b>ایمیل:</b> Mosayeb872@gmail.com</p><p><b>نسخه:</b> 5.1 </p>
+    <button class="close" id="closeAuthor" aria-label="بستن">&times;</button>
+    <h3>نویسنده</h3>
+    <p><b>نام:</b> مصیب خانی</p><p><b>تلفن:</b> ۰۹۱۷۳۲۰۶۰۵۲</p><p><b>ایمیل:</b> Mosayeb872@gmail.com</p><p><b>نسخه:</b> 5.1</p>
   </div>
 </div>
-<div class="toast-container" id="toastContainer"></div>
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
 </body>
 </html>
