@@ -73,3 +73,5 @@
 .book-index-marker{display:inline-block;margin:0 3px;padding:1px 5px;border:1px dashed #9ab2c3;border-radius:4px;background:#edf5fa;color:#42677f;font-size:9px;line-height:1.6;vertical-align:middle}.book-index-anchor{display:inline-block;width:0;height:0;overflow:hidden;vertical-align:baseline}
 
 .preview-page-content figure[id],.preview-page-content table[id]{scroll-margin-top:12px}.book-visual-reference{color:#245d80;text-decoration:underline;text-decoration-style:dotted}
+
+.book-citation-ref{font-size:.82em;vertical-align:super;color:#245d80;text-decoration:none}.book-citation-ref:hover{text-decoration:underline}
