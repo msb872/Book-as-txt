@@ -71,3 +71,5 @@
 .panel-help{font-size:10px;line-height:1.8;color:var(--muted);margin:4px 0 0}.panel textarea{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:6px;padding:9px;background:#fff;color:var(--ink);font:inherit;font-size:12px;line-height:1.8;resize:vertical}.book-footnote-ref{font-size:.75em;vertical-align:super}.backmatter{break-before:page;page-break-before:always}.backmatter h1{color:#183b56;border-bottom:1px solid #dce4eb;padding-bottom:10px}.backmatter li{margin:8px 0}
 
 .book-index-marker{display:inline-block;margin:0 3px;padding:1px 5px;border:1px dashed #9ab2c3;border-radius:4px;background:#edf5fa;color:#42677f;font-size:9px;line-height:1.6;vertical-align:middle}.book-index-anchor{display:inline-block;width:0;height:0;overflow:hidden;vertical-align:baseline}
+
+.preview-page-content figure[id],.preview-page-content table[id]{scroll-margin-top:12px}.book-visual-reference{color:#245d80;text-decoration:underline;text-decoration-style:dotted}
