@@ -11,3 +11,20 @@
   .book-page-break span{display:none}
 }
 @media(max-width:700px){.paper{width:100%!important;min-height:680px;padding:32px 24px}}
+
+/* Phase 2: paginated preview */
+.pagination-dialog{width:min(1100px,96vw);height:min(92vh,1000px);max-width:none;max-height:none;padding:0;background:#e8edf2;border-radius:12px}
+.pagination-dialog[open]{display:flex;flex-direction:column}
+.pagination-toolbar{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:#fff;border-bottom:1px solid var(--line);gap:12px}
+.pagination-toolbar strong{display:block;font-size:14px;color:var(--navy)}
+.pagination-toolbar span{display:block;font-size:10px;color:var(--muted);margin-top:4px}
+.pagination-pages{overflow:auto;padding:22px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.preview-page{width:var(--preview-width,148mm);height:var(--preview-height,210mm);flex:none;background:#fff;box-shadow:0 3px 16px #1d29351c;padding:var(--preview-margin,18mm);display:flex;flex-direction:column;overflow:hidden;color:#263746;font-size:12pt;direction:rtl}
+.preview-running-header{flex:none;font-size:8pt;color:#8995a0;border-bottom:1px solid #e6ebef;padding-bottom:5mm;margin-bottom:5mm;min-height:8mm}
+.preview-page-content{flex:1;min-height:0;overflow:hidden;overflow-wrap:anywhere}
+.preview-page-content h1.preview-chapter-title{font-size:19pt;color:#183b56;border-bottom:1px solid #e4e9ef;padding-bottom:3mm;margin:0 0 6mm}
+.preview-page-content h2{font-size:15pt}.preview-page-content p{margin:0 0 4mm}
+.preview-page-content img{max-width:100%;height:auto}.preview-page-content table{max-width:100%;border-collapse:collapse}
+.preview-page-content td,.preview-page-content th{border:1px solid #aebbc5;padding:2mm}
+.preview-running-footer{flex:none;border-top:1px solid #e6ebef;padding-top:4mm;margin-top:4mm;font-size:8pt;color:#8995a0;display:flex;justify-content:space-between}
+@media(max-width:600px){.pagination-pages{padding:10px}.preview-page{max-width:100%;height:auto;min-height:650px;aspect-ratio:148/210}.pagination-toolbar{padding:10px}}
