@@ -1,4 +1,4 @@
-const CACHE_NAME = 'text2html-pwa-v53';
+const CACHE_NAME = 'text2html-pwa-v54';
 const CACHE_PREFIX = 'text2html-pwa-';
 const APP_SHELL = [
   './',
